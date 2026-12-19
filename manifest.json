@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini 自动允许助手",
+  "version": "1.0.0",
+  "description": "自动点击 Google Gemini 网页端的工具权限确认弹窗，支持实时计数、一键开关、快捷键与独立控制小窗。",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Gemini 自动允许助手",
+    "default_popup": "panel.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "matcher.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-auto-allow": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "开启或关闭 Gemini 自动允许"
+    },
+    "open-control-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "打开或聚焦独立迷你控制小窗"
+    }
+  }
+}

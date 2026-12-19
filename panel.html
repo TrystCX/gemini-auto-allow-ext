@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Gemini 自动允许助手</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon-48.png" width="22" height="22" alt="">
+        <h1 class="brand-title">Gemini 自动允许</h1>
+      </div>
+      <button id="popoutBtn" class="ghost-btn" type="button" title="弹出独立迷你小窗 (Alt+Shift+P)">
+        独立小窗 ↗
+      </button>
+    </header>
+
+    <section class="status-card" aria-label="自动点击控制">
+      <div class="status-row">
+        <div class="status-meta">
+          <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+          <div>
+            <div id="statusHeading" class="status-heading">自动点击已开启</div>
+            <p id="statusDesc" class="status-desc">仅作用于 gemini.google.com 权限弹窗</p>
+          </div>
+        </div>
+        <label class="switch" aria-label="开启或关闭自动点击">
+          <input id="enabledToggle" class="switch-input" type="checkbox" role="switch" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="counter-box">
+        <div>
+          <div class="counter-label">已自动点击次数</div>
+          <div id="clickCount" class="counter-value" aria-live="polite">0</div>
+        </div>
+        <button id="resetBtn" class="secondary-btn" type="button">清零</button>
+      </div>
+    </section>
+
+    <section class="option-row" aria-label="页面显示选项">
+      <label class="option-label" for="overlayToggle">
+        <span class="option-title">页面右下角迷你胶囊</span>
+        <span class="option-sub">在 Gemini 页面随时查看次数与暂停</span>
+      </label>
+      <label class="switch switch-sm" aria-label="显示或隐藏页面右下角迷你胶囊">
+        <input id="overlayToggle" class="switch-input" type="checkbox" role="switch" checked>
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="logs-section" aria-label="最近自动点击记录">
+      <div class="section-header">
+        <h2 class="section-title">最近自动放行</h2>
+        <span id="logsHint" class="section-hint">最多保留 5 条</span>
+      </div>
+      <ul id="logsList" class="logs-list"></ul>
+      <p id="logsEmpty" class="logs-empty">暂无记录，打开 Gemini 触发工具确认后将自动记录。</p>
+    </section>
+
+    <footer class="footer">
+      <span>快捷键：<kbd>Alt+Shift+G</kbd> 开关 · <kbd>Alt+Shift+P</kbd> 小窗</span>
+    </footer>
+  </main>
+
+  <script src="panel.js"></script>
+</body>
+</html>
